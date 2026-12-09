@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fume Hood</title>
+    <meta name="description" content="A 2D experimental chemistry sandbox driven by real thermodynamics and kinetics." />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <div class="brand"><span class="logo">⚗</span> Fume Hood</div>
+        <nav id="tabs"></nav>
+        <div id="search-wrap"><input id="search" type="search" placeholder="Search chemicals, formulas…" autocomplete="off" /></div>
+        <div id="filters"></div>
+        <div id="items"></div>
+        <div class="sidebar-foot">Drag anything onto the workspace. Drop chemicals onto a vessel to add them.</div>
+      </aside>
+      <main id="stage">
+        <canvas id="view"></canvas>
+        <canvas id="fx"></canvas>
+        <div id="topbar">
+          <button id="btn-play" title="Pause / resume (Space)">⏸</button>
+          <div class="seg" id="speeds">
+            <button data-speed="1" class="on">1×</button><button data-speed="10">10×</button><button data-speed="100">100×</button><button data-speed="1000">1000×</button>
+          </div>
+          <span id="clock">0:00</span>
+          <span id="speed-actual"></span>
+          <div class="spacer"></div>
+          <div class="seg" id="vision">
+            <button data-vision="normal" class="on" title="Normal optical view">View</button><button data-vision="thermal" title="FLIR thermal camera (T)">FLIR</button>
+          </div>
+          <button id="btn-lights" title="Toggle lab lights off / darkroom (D)">🌙 Dark</button>
+          <button id="btn-rad" title="Toggle radiation rays &amp; shielding overlay (X)">☢ Rays</button>
+          <button id="btn-rewind" title="Rewind the last minute">⟲ Rewind</button>
+          <button id="btn-events" title="What happened so far">Events</button>
+          <button id="btn-sound" title="Sound on/off">🔊</button>
+          <button id="btn-clear" title="Remove everything">Clear</button>
+          <button id="btn-help" title="How to use">?</button>
+        </div>
+        <div id="flir-hud" hidden>
+          <span class="flir-badge">FLIR</span>
+          <span class="flir-t">-70 °C</span>
+          <div class="flir-bar"></div>
+          <span class="flir-t">830 °C</span>
+          <span id="flir-readout">22.0 °C</span>
+        </div>
+        <div id="rewind-bar" hidden>
+          <span>Rewind</span>
+          <input id="rewind-slider" type="range" min="0" max="0" value="0" />
+          <span id="rewind-label"></span>
+          <button id="rewind-resume">Resume from here</button>
+          <button id="rewind-cancel">Back to now</button>
+        </div>
+        <div id="chip" hidden></div>
+        <div id="explain" hidden></div>
+        <div id="events-panel" hidden></div>
+        <aside id="inspector" hidden></aside>
+        <div id="popover" hidden></div>
+        <div id="tooltip" hidden></div>
+        <div id="ghost" hidden></div>
+        <div id="help" hidden>
+          <h3>Fume Hood</h3>
+          <p>Everything here follows real thermodynamics and kinetics: heats of reaction from formation enthalpies, Arrhenius rates, solubility products, vapour pressures and the pH of every solution.</p>
+          <ul>
+            <li><b>Drag</b> chemicals, glassware and equipment from the left onto the workspace. Drop a chemical onto a vessel to add it.</li>
+            <li><b>Move</b> anything by dragging. While dragging, <b>scroll</b> or press <b>Q / E</b> to tilt it, and pour. Double-click or press <b>R</b> to set it upright.</li>
+            <li><b>Pan</b> by dragging empty space; <b>zoom</b> with the scroll wheel.</li>
+            <li>Put vessels <b>on a hot plate</b>, <b>over a burner</b> or <b>into a bath</b>. Snap a <b>condenser</b> onto a flask neck to distil.</li>
+            <li><b>Gas</b> tab: put a <b>two-hole bung</b> on a flask, drag <b>tubing</b> ends onto ports (they light up green), open a cylinder valve, or pump it down. A loose tube end bubbles gas through whatever liquid it lies in.</li>
+            <li><b>Click</b> a vessel to inspect its temperature, pressure, pH, composition and running reactions.</li>
+            <li>Nothing ever ends the simulation. Use <b>pause</b>, <b>speed</b>, <b>rewind</b> and <b>Clear</b>.</li>
+          </ul>
+          <p class="muted">Keys: Space pause · Q/E tilt · R upright · Delete remove · 1–4 speed · D darkroom · T thermal · X rays · Esc close</p>
+          <button id="help-close">Got it</button>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
